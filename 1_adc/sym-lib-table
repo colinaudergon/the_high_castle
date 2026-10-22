@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "the_high_castle") (type "KiCad") (uri "C:/Users/caudergon/Documents/SYNTH/the_high_castle/hw_common/lib/the_high_castle.kicad_sym") (options "") (descr ""))
+)
