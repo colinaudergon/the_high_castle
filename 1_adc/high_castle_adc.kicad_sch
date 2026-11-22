@@ -5968,6 +5968,16 @@
 	)
 	(wire
 		(pts
+			(xy 59.69 233.68) (xy 59.69 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41111085-a9e4-4c3e-ac18-f2a880853f1c")
+	)
+	(wire
+		(pts
 			(xy 261.62 236.22) (xy 261.62 232.41)
 		)
 		(stroke
@@ -7035,16 +7045,6 @@
 			(type default)
 		)
 		(uuid "b8dac71a-1efa-4e9c-8d2d-9546a75721ac")
-	)
-	(wire
-		(pts
-			(xy 59.69 228.6) (xy 59.69 233.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b958c82a-f3fb-4cba-82b4-30feb5f50795")
 	)
 	(wire
 		(pts
@@ -8371,7 +8371,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 175.26 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8813,7 +8813,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 175.26 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -9013,7 +9013,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
 			(at 287.02 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -10431,7 +10431,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 290.83 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -10998,6 +10998,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 59.69 241.3 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2e0c8a47-12e0-4b47-959f-301e800c93c9")
+		(property "Reference" "#PWR066"
+			(at 59.69 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 59.69 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 59.69 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f2ea5057-b31c-4e62-bda2-7ed4d5fb116c")
+		)
+		(instances
+			(project "high_castle_adc"
+				(path "/21a197c2-c52e-4d77-9e8f-beb17f2c9e0d"
+					(reference "#PWR066")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Comparator:LM339")
 		(at 281.94 265.43 0)
 		(unit 5)
@@ -11031,7 +11109,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 280.67 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -12555,7 +12633,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 154.94 265.43 0)
+		(at 154.94 265.43 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12566,29 +12644,29 @@
 		(fields_autoplaced yes)
 		(uuid "4df29e85-b48b-4e6e-945e-68449466a6a7")
 		(property "Reference" "C4"
-			(at 158.75 263.2709 0)
+			(at 158.75 265.0489 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10u"
-			(at 158.75 265.8109 0)
+			(at 158.75 267.5889 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P1.50mm"
-			(at 155.9052 269.24 0)
+			(at 153.9748 261.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14590,7 +14668,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
 			(at 30.48 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -15892,7 +15970,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 175.26 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -16164,7 +16242,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 175.26 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -16685,7 +16763,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
 			(at 294.64 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -16801,7 +16879,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 175.26 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -16994,7 +17072,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical"
 			(at 92.71 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -17669,7 +17747,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
 			(at 279.4 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -17943,7 +18021,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_LCC:PLCC-84_29.3x29.3mm_P1.27mm"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 			(at 73.66 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -18529,7 +18607,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 175.26 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -18804,7 +18882,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 175.26 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -19321,7 +19399,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 			(at 175.26 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -20490,7 +20568,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical"
 			(at 102.87 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -21458,84 +21536,6 @@
 			(project "high_castle_adc"
 				(path "/21a197c2-c52e-4d77-9e8f-beb17f2c9e0d"
 					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 59.69 228.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "eacb0d7d-063c-4806-a7c1-39b0b20facec")
-		(property "Reference" "#PWR066"
-			(at 59.69 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 59.69 223.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 59.69 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 59.69 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 59.69 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3ac47471-1313-40d2-ae67-c3dd34b3d708")
-		)
-		(instances
-			(project "high_castle_adc"
-				(path "/21a197c2-c52e-4d77-9e8f-beb17f2c9e0d"
-					(reference "#PWR066")
 					(unit 1)
 				)
 			)
