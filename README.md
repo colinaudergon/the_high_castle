@@ -18,4 +18,4 @@ A graphic processor inspired by the [LZX Fortress](https://lzxindustries.net/mod
 - `1_adc/` – documentation and hardware design of the ADC.
 - `2_delay_line/`, `3_alu/`, `4_palette_mapping/` – documentation (`4_palette_mapping/doc/` holds the palette reference material).
 - `5_dacs/` – documentation and hardware design of the DACs.
-- `scripts/program_fpga.py` – programs a Cyclone 10 LP from a `.rbf` over Passive Serial using a Raspberry Pi Zero 2 W.
+- `utils/` – folder containing utils circuit and modules, that are necessary to the behavior of the synth, but not part of the specific architecture of the project 
