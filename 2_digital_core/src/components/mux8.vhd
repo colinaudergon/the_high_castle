@@ -61,7 +61,8 @@ begin
                 data_out <= data_in(6);
             when "111" =>
                 data_out <= data_in(7);
-
+            when others =>
+                data_out <= 'X';
         end case;
     end process;
 end architecture;
