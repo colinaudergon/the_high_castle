@@ -2,3 +2,41 @@
 1_adc/high_castle_adc-backups/*
 utils/scaler/hw/scaler-backups/*
 /utils/scaler/hw/.history
+
+
+# FPGA part 
+
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.wdb
+
+# Build directories in any project
+**/build/
+
+# Vivado generated directories
+**/.Xil/
+**/.cache/
+**/ip_user_files/
+**/.hw/
+**/.sim/
+
+# GHDL generated files
+work-obj*.cf
+*.vcd
+*.ghw
+*.fst
+
+# GTKWave
+*.gtkw
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
