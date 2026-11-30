@@ -1,17 +1,43 @@
+--------------------------------------------------------------------------------
+-- Project      : FPGA Project
+-- File         : debounce.vhd
+-- Author       : CA
+-- Date         : 2026-11-30
+--
+-- Description  :
+--      Debounces a button input using a stability counter.
+--
+-- Inputs       :
+--      clk, reset, button_in
+--
+-- Outputs      :
+--      button_out
+--
+-- Dependencies :
+--      IEEE.STD_LOGIC_1164
+--
+-- Target       : Digilent Zybo Rev. B (Zynq-7000)
+-- Tool         : Xilinx Vivado
+--
+-- Revision History:
+--      2026-11-40  Initial version
+--
+--------------------------------------------------------------------------------
+
 library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.STD_LOGIC_1164.all;
 
 entity debounce is
     generic (
         STABLE_CYCLES : positive := 2500000
     );
     port (
-        clk        : in  std_logic;
-        button_in  : in  std_logic;
+        clk : in std_logic;
+        reset : in std_logic;
+        button_in : in std_logic;
         button_out : out std_logic
     );
 end entity debounce;
-
 
 architecture Behavioral of debounce is
 
@@ -23,13 +49,16 @@ architecture Behavioral of debounce is
     signal button_state : std_logic := '0';
 
     -- Stability counter
-    signal counter : natural range 0 to STABLE_CYCLES-1 := 0;
+    signal counter : natural range 0 to STABLE_CYCLES - 1 := 0;
 
 begin
 
-    process(clk)
+    process (clk, reset)
     begin
-        if rising_edge(clk) then
+        if reset = '1' then
+            -- Asynchronous reset
+            button_state <= '0';
+        elsif rising_edge(clk) then
 
             --------------------------------------------------------
             -- Synchronize asynchronous button input
@@ -50,7 +79,7 @@ begin
             else
 
                 -- Input differs: count consecutive stable cycles
-                if counter = STABLE_CYCLES-1 then
+                if counter = STABLE_CYCLES - 1 then
 
                     -- Accept new button state
                     button_state <= sync_2;

@@ -49,6 +49,8 @@ entity alu is
 end entity;
 
 architecture Behavioral of alu is
+    signal adder_internal : unsigned(3 downto 0);
+    signal substractor_internal : unsigned(3 downto 0);
 begin
 
     and_out <= data_a_in and data_b_in and data_c_in;
@@ -59,16 +61,15 @@ begin
     xnor_out <= data_a_in xnor data_b_in xnor data_c_in;
 
     -- Arithmetic operations (3-bit results)
-    add_out <= std_logic_vector(
-               unsigned(data_a_in) +
-               unsigned(data_b_in) +
-               unsigned(data_c_in)
-               );
+    adder_internal <= ('0' & unsigned(data_a_in)) +
+                      ('0' & unsigned(data_b_in)) +
+                      ('0' & unsigned(data_c_in));
 
-    sub_out <= std_logic_vector(
-               unsigned(data_a_in) -
-               unsigned(data_b_in) -
-               unsigned(data_c_in)
-               );
+    substractor_internal <= ('0' & unsigned(data_a_in)) -
+                            ('0' & unsigned(data_b_in)) -
+                            ('0' & unsigned(data_c_in));
+
+    add_out <= std_logic_vector(adder_internal(2 downto 0));
+    sub_out <= std_logic_vector(substractor_internal(2 downto 0));
 
 end architecture;

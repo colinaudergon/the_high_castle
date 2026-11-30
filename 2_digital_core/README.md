@@ -20,3 +20,52 @@ Selected through a demux
 | 7 | 1  | 1  | 1  | SUB      |
 
 
+
+## Loading images from SD card
+
+Idea:
+Loading a set of images from the SD card.
+
+This means that the system needs precise Hsync and Vsync, as well as blanking.
+This is an idea to explore later on.
+
+The brightness could be mapped to R/G/B values.
+Images could be cycled through (making low frame rate video possible).
+The images could be routed through the effect bus?.
+
+
+
+                 Zynq-7000
+┌──────────────────────────────────────┐
+│                                      │
+│  Processing System                   │
+│                                      │
+│  ┌──────────────┐                    │
+│  │ ARM Cortex-A9│                    │
+│  │              │                    │
+│  │ FatFs        │                    │
+│  │              │                    │
+│  │ Read SD card │                    │
+│  └──────┬───────┘                    │
+│         │                            │
+│         │ Data                       │
+│         ▼                            │
+│  ┌──────────────┐                    │
+│  │ DDR3 Memory  │                    │
+│  └──────┬───────┘                    │
+│         │                            │
+│         │ AXI                        │
+│         ▼                            │
+│  ┌────────────────────────────────┐  │
+│  │ Programmable Logic             │  │
+│  │                                │  │
+│  │       AXI Interface            │  │
+│  │              │                 │  │
+│  │              ▼                 │  │
+│  │       VHDL Core                │  │
+│  │                                │  │
+│  └────────────────────────────────┘  │
+│                                      │
+└──────────────────────────────────────┘
+
+
