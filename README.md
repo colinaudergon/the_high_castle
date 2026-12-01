@@ -7,15 +7,34 @@ A graphic processor inspired by the [LZX Fortress](https://lzxindustries.net/mod
 | # | Block | Description |
 |---|-------|-------------|
 | 1 | ADC | 8-bit comparator-based ADC using a priority encoder. |
-| 2 | Delay line | Shift-register-based delay line. |
-| 3 | ALU | 3-channel, 4-bit ALU: AND, NAND, OR, NOR, XOR, XNOR. |
-| 4 | Palette mapping | RGB palette mapper controlled by 3 bits, inspired by the Fortress palette mapper. |
-| 5 | DACs | Three 3-bit DACs, one per color channel. |
+| 2 | Digital core | Delay line, ALU and palette mapping, implemented on FPGA. See below. |
+| 3 | DACs | Three 3-bit DACs, one per color channel. |
+
+### Digital core
+
+| Block | Description |
+|-------|-------------|
+| Delay line | Shift-register-based delay line. |
+| ALU | 3-channel, 4-bit ALU: AND, NAND, OR, NOR, XOR, XNOR. |
+| Palette mapping | RGB palette mapper controlled by 3 bits, inspired by the Fortress palette mapper. |
 
 ## Repository layout
 
-- `src/` – VHDL sources for the ALU, delay line and palette mapping.
-- `1_adc/` – documentation and hardware design of the ADC.
-- `2_delay_line/`, `3_alu/`, `4_palette_mapping/` – documentation (`4_palette_mapping/doc/` holds the palette reference material).
-- `5_dacs/` – documentation and hardware design of the DACs.
-- `utils/` – folder containing utils circuit and modules, that are necessary to the behavior of the synth, but not part of the specific architecture of the project 
+```
+the_high_castle/
+├── 1_adc/                     KiCad project of the ADC block
+├── 2_digital_core/            FPGA core (Zybo / Zynq-7000) for the delay line, ALU and palette mapping
+│   ├── src/                   VHDL sources (alu.vhd, palette_encoder.vhd, high_castle_top.vhd, components/)
+│   ├── test/                  VHDL testbenches
+│   ├── constraints/           FPGA constraints (zybo.xdc)
+│   ├── doc/                   Palette reference material and delay line diagrams
+│   ├── build.tcl              Vivado build script
+│   └── README.md              Build instructions and ALU function table
+├── doc/work_files/            Video synth system design (drawio) and block diagram
+├── hw_common/lib/             Shared KiCad symbol library (the_high_castle.kicad_sym)
+└── utils/                     Helper circuits and scripts, not part of the core architecture
+    ├── move_value_to_silkscreen.py   KiCad script: moves footprint values to silkscreen
+    ├── resize_footprint_text.py      KiCad script: resizes footprint text
+    ├── scaler/                       Scaler circuit (notes, simulation, README)
+    └── templates/high_castle/        KiCad project template and metadata (meta/info.html)
+```
