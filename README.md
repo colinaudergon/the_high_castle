@@ -10,6 +10,12 @@ A graphic processor inspired by the [LZX Fortress](https://lzxindustries.net/mod
 | 2 | Digital core | Delay line, ALU and palette mapping, implemented on FPGA. See below. |
 | 3 | DACs | Three 3-bit DACs, one per color channel. |
 
+## Circuit design references
+
+- The ADC design is based on the [Castle ADC](https://lzxindustries.net/modules/castle-000-adc).
+- The clock VCO is based on the [Castle Clock VCO](https://lzxindustries.net/modules/castle-010-clock-vco).
+- The DAC design is based on the [Castle DAC](https://lzxindustries.net/modules/castle-001-dac).
+
 ### Digital core
 
 | Block | Description |
