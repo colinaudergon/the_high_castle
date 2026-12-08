@@ -1,0 +1,1 @@
+https://www.digikey.com/en/products/detail/kemet/C0805C104K5RACTU/411169

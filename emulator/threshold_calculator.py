@@ -115,12 +115,72 @@ def get_enable_signal(selector, enable_modifier, normalized_image, vth_pos, vth_
     raise ValueError(f"Unknown enable selector: {selector}")
 
 
+def delay_stream(pixel_stream, delay_samples, fill_value=0):
+    delayed_stream = np.full_like(pixel_stream, fill_value)
+    if delay_samples < len(pixel_stream):
+        delayed_stream[delay_samples:] = pixel_stream[: len(pixel_stream) - delay_samples]
+    return delayed_stream
+
+
+def delay_each_bit(encoded_value, bit_delay_samples):
+    # one independent delay line per bit, bit_delay_samples[0] is the LSB
+    delayed_bits = [
+        delay_stream((encoded_value >> bit_index) & 1, delay_samples)
+        for bit_index, delay_samples in enumerate(bit_delay_samples)
+    ]
+    return re_encode_value(delayed_bits[2], delayed_bits[1], delayed_bits[0])
+
+
+OPERATION_COUNT = 8
+
+
+def re_encode_value(bit_2,bit_1,bit_0):
+    # & 1 keeps only the lowest bit, so ~ (which gives -1 or -2 on 0/1 ints) stays valid
+    return ((bit_2 & 1) << 2) | ((bit_1 & 1) << 1) | (bit_0 & 1)
+
+def process_encoded_signal(encoded_value, operation):
+
+    bit_0 = (encoded_value >> 0) & 1   # LSB
+    bit_1 = (encoded_value >> 1) & 1
+    bit_2 = (encoded_value >> 2) & 1   # MSB
+
+    if operation == 0:
+
+        return re_encode_value(bit_2,bit_1,bit_0) # Bypass
+    if operation == 1:
+        return re_encode_value((bit_2 & bit_1),(bit_1 & bit_0),(bit_0 & bit_2)) # and
+    if operation == 2:
+        return re_encode_value(~(bit_2 & bit_1),~(bit_1 & bit_0),~(bit_0 & bit_2)) # nand
+    if operation == 3:
+        return re_encode_value((bit_2 | bit_1),(bit_1 | bit_0),(bit_0 | bit_2)) # or
+    if operation == 4:
+        return re_encode_value(~(bit_2 | bit_1),~(bit_1 | bit_0),~(bit_0 | bit_2)) # nor
+    if operation == 5:
+        return re_encode_value((bit_2 ^ bit_1),(bit_1 ^ bit_0),(bit_0 ^ bit_2)) # xor
+    if operation == 6:
+        return re_encode_value(~(bit_2 ^ bit_1),~(bit_1 ^ bit_0),~(bit_0 ^ bit_2)) # xnor
+    if operation == 7:
+        return re_encode_value(bit_2,bit_1,bit_0)
+    raise ValueError(f"Unknown operation: {operation}")
+
+
+
+
+
+
+
+
 def convert_signal_to_rgb_image(signal, image_shape, center_value, span_value,
-                                enable_selector=0, enable_modifier=ENABLE_MODIFIER_NEUTRAL):
+                                enable_selector=0, enable_modifier=ENABLE_MODIFIER_NEUTRAL,
+                                operation=0, bit_delay_samples=(0, 0, 0)):
     # single-sample thresholds broadcast over all pixels
     vth_pos, vth_neg = compute_thresholds(center_value, span_value, span_value, sample_count=1)
     output_bus = compute_output_bus(signal, vth_pos, vth_neg)
+
+
     encoded_value, _ = priority_encode(output_bus[1:-1])  # inner taps 1 to 7 only
+    encoded_value = delay_each_bit(encoded_value, bit_delay_samples)
+    encoded_value = process_encoded_signal(encoded_value, operation)
     enable_signal = get_enable_signal(
         enable_selector, enable_modifier, signal.reshape(image_shape), vth_pos, vth_neg)
     encoded_value = apply_enable(encoded_value, enable_signal.ravel())
@@ -130,36 +190,43 @@ def convert_signal_to_rgb_image(signal, image_shape, center_value, span_value,
 
 def show_image_with_threshold_sliders(signal, image_shape, initial_center=0.5, initial_span=0.0):
     fig, ax = plt.subplots(figsize=(8, 8))
-    fig.subplots_adjust(bottom=0.3)
+    fig.subplots_adjust(bottom=0.42)
     image_artist = ax.imshow(
         convert_signal_to_rgb_image(signal, image_shape, initial_center, initial_span))
     ax.axis("off")
 
-    center_slider = Slider(fig.add_axes([0.15, 0.20, 0.7, 0.03]), "Center",
+    center_slider = Slider(fig.add_axes([0.15, 0.33, 0.7, 0.025]), "Center",
                            0.0, 1.0, valinit=initial_center)
-    span_slider = Slider(fig.add_axes([0.15, 0.15, 0.7, 0.03]), "Span",
+    span_slider = Slider(fig.add_axes([0.15, 0.29, 0.7, 0.025]), "Span",
                          -1.0, 1.0, valinit=initial_span)
-    enable_slider = Slider(fig.add_axes([0.15, 0.10, 0.7, 0.03]), "Enable",
+    enable_slider = Slider(fig.add_axes([0.15, 0.25, 0.7, 0.025]), "Enable",
                            0, ENABLE_SOURCE_COUNT - 1, valinit=0, valstep=1, valfmt="%d")
-    enable_modifier_slider = Slider(fig.add_axes([0.15, 0.05, 0.7, 0.03]), "Enable mod",
+    enable_modifier_slider = Slider(fig.add_axes([0.15, 0.21, 0.7, 0.025]), "Enable mod",
                                     0.0, 1.0, valinit=ENABLE_MODIFIER_NEUTRAL)
+    # one delay slider per bit, 0 to image width
+    delay_sliders = [
+        Slider(fig.add_axes([0.15, 0.17 - 0.04 * bit_index, 0.7, 0.025]), f"Delay bit {bit_index}",
+               0, image_shape[1], valinit=0, valstep=1, valfmt="%d")
+        for bit_index in range(3)
+    ]
+    operation_slider = Slider(fig.add_axes([0.15, 0.05, 0.7, 0.025]), "Operation",
+                              0, OPERATION_COUNT - 1, valinit=0, valstep=1, valfmt="%d")
 
     def update_image(_):
         image_artist.set_data(convert_signal_to_rgb_image(
             signal, image_shape, center_slider.val, span_slider.val,
-            int(enable_slider.val), enable_modifier_slider.val))
+            int(enable_slider.val), enable_modifier_slider.val, int(operation_slider.val),
+            tuple(int(delay_slider.val) for delay_slider in delay_sliders)))
         fig.canvas.draw_idle()
 
     center_slider.on_changed(update_image)
     span_slider.on_changed(update_image)
     enable_slider.on_changed(update_image)
     enable_modifier_slider.on_changed(update_image)
+    for delay_slider in delay_sliders:
+        delay_slider.on_changed(update_image)
+    operation_slider.on_changed(update_image)
     plt.show()
-
-
-
-
-
 
 gray_array = image_to_grey_scale_array("test_image/test_img.jpg")
 normalized_signal = gray_array.astype(float) / 255.0  # 0.0 to 1.0
