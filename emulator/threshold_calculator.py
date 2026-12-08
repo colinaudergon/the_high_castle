@@ -115,11 +115,10 @@ def get_enable_signal(selector, enable_modifier, normalized_image, vth_pos, vth_
     raise ValueError(f"Unknown enable selector: {selector}")
 
 
-def delay_stream(pixel_stream, delay_samples, fill_value=0):
-    delayed_stream = np.full_like(pixel_stream, fill_value)
-    if delay_samples < len(pixel_stream):
-        delayed_stream[delay_samples:] = pixel_stream[: len(pixel_stream) - delay_samples]
-    return delayed_stream
+def delay_stream(pixel_stream, delay_samples):
+    # The stream is rasterized row-by-row, so a circular shift moves pixels
+    # across line boundaries and wraps the final line back to the first line.
+    return np.roll(pixel_stream, delay_samples)
 
 
 def delay_each_bit(encoded_value, bit_delay_samples):
@@ -206,7 +205,7 @@ def show_image_with_threshold_sliders(signal, image_shape, initial_center=0.5, i
     # one delay slider per bit, 0 to image width
     delay_sliders = [
         Slider(fig.add_axes([0.15, 0.17 - 0.04 * bit_index, 0.7, 0.025]), f"Delay bit {bit_index}",
-               0, image_shape[1], valinit=0, valstep=1, valfmt="%d")
+               0, image_shape[0]* image_shape[1], valinit=0, valstep=1, valfmt="%d")
         for bit_index in range(3)
     ]
     operation_slider = Slider(fig.add_axes([0.15, 0.05, 0.7, 0.025]), "Operation",
