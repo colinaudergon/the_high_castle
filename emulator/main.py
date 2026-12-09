@@ -1,0 +1,3 @@
+from presenter import show_image_with_threshold_sliders
+
+show_image_with_threshold_sliders()
