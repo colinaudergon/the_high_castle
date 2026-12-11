@@ -4,6 +4,13 @@
 	(generator_version "10.0")
 	(uuid "21a197c2-c52e-4d77-9e8f-beb17f2c9e0d")
 	(paper "A3")
+	(title_block
+		(title "DAC")
+		(date "2026-12-11")
+		(rev "A")
+		(company "GOBLIN CORP")
+		(comment 1 "COLIN A")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x04_Socket"
 			(pin_names
@@ -6467,19 +6474,19 @@
 			(uuid "7b5b57d1-697b-45d1-bb6b-3ff292060264")
 		)
 		(pin "5"
-			(uuid "0bb8202e-b2f5-46dd-ac2a-2bd290e9ef5a")
+			(uuid "0bb8202e-b2f5-46dd-ac2a-2bd290e9ef5b")
 		)
 		(pin "6"
-			(uuid "89dfa963-dc02-4bd4-bd12-eb7ae2d6f42c")
+			(uuid "89dfa963-dc02-4bd4-bd12-eb7ae2d6f42d")
 		)
 		(pin "7"
-			(uuid "fb571b35-bbaa-4059-8f02-4e58fc65f5a2")
+			(uuid "fb571b35-bbaa-4059-8f02-4e58fc65f5a3")
 		)
 		(pin "8"
-			(uuid "5192abce-7528-40fe-89f5-833d5fa41984")
+			(uuid "5192abce-7528-40fe-89f5-833d5fa41985")
 		)
 		(pin "4"
-			(uuid "3ee1f193-0541-4703-9dc4-22443d11c119")
+			(uuid "3ee1f193-0541-4703-9dc4-22443d11c11a")
 		)
 		(instances
 			(project "dac"
@@ -8968,28 +8975,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c722e75-fc17-4670-a698-56fa3a8abd68")
+			(uuid "1c722e75-fc17-4670-a698-56fa3a8abd69")
 		)
 		(pin "2"
-			(uuid "4705274a-fa7c-4a58-acd0-a8a9f6e0f9ea")
+			(uuid "4705274a-fa7c-4a58-acd0-a8a9f6e0f9eb")
 		)
 		(pin "3"
-			(uuid "7b5b57d1-697b-45d1-bb6b-3ff292060264")
+			(uuid "7b5b57d1-697b-45d1-bb6b-3ff292060265")
 		)
 		(pin "5"
-			(uuid "0bb8202e-b2f5-46dd-ac2a-2bd290e9ef5a")
+			(uuid "0bb8202e-b2f5-46dd-ac2a-2bd290e9ef5c")
 		)
 		(pin "6"
-			(uuid "89dfa963-dc02-4bd4-bd12-eb7ae2d6f42c")
+			(uuid "89dfa963-dc02-4bd4-bd12-eb7ae2d6f42e")
 		)
 		(pin "7"
-			(uuid "fb571b35-bbaa-4059-8f02-4e58fc65f5a2")
+			(uuid "fb571b35-bbaa-4059-8f02-4e58fc65f5a4")
 		)
 		(pin "8"
-			(uuid "5192abce-7528-40fe-89f5-833d5fa41984")
+			(uuid "5192abce-7528-40fe-89f5-833d5fa41986")
 		)
 		(pin "4"
-			(uuid "3ee1f193-0541-4703-9dc4-22443d11c119")
+			(uuid "3ee1f193-0541-4703-9dc4-22443d11c11b")
 		)
 		(instances
 			(project "dac"
@@ -9711,28 +9718,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c722e75-fc17-4670-a698-56fa3a8abd68")
+			(uuid "1c722e75-fc17-4670-a698-56fa3a8abd6a")
 		)
 		(pin "2"
-			(uuid "4705274a-fa7c-4a58-acd0-a8a9f6e0f9ea")
+			(uuid "4705274a-fa7c-4a58-acd0-a8a9f6e0f9ec")
 		)
 		(pin "3"
-			(uuid "7b5b57d1-697b-45d1-bb6b-3ff292060264")
+			(uuid "7b5b57d1-697b-45d1-bb6b-3ff292060266")
 		)
 		(pin "5"
-			(uuid "0bb8202e-b2f5-46dd-ac2a-2bd290e9ef5a")
+			(uuid "0bb8202e-b2f5-46dd-ac2a-2bd290e9ef5d")
 		)
 		(pin "6"
-			(uuid "89dfa963-dc02-4bd4-bd12-eb7ae2d6f42c")
+			(uuid "89dfa963-dc02-4bd4-bd12-eb7ae2d6f42f")
 		)
 		(pin "7"
-			(uuid "fb571b35-bbaa-4059-8f02-4e58fc65f5a2")
+			(uuid "fb571b35-bbaa-4059-8f02-4e58fc65f5a5")
 		)
 		(pin "8"
-			(uuid "5192abce-7528-40fe-89f5-833d5fa41984")
+			(uuid "5192abce-7528-40fe-89f5-833d5fa41987")
 		)
 		(pin "4"
-			(uuid "3ee1f193-0541-4703-9dc4-22443d11c119")
+			(uuid "3ee1f193-0541-4703-9dc4-22443d11c11c")
 		)
 		(instances
 			(project "dac"
@@ -10315,19 +10322,19 @@
 			(uuid "1fb8b2cd-5299-4340-83e6-904922302fb2")
 		)
 		(pin "5"
-			(uuid "0bb8202e-b2f5-46dd-ac2a-2bd290e9ef5a")
+			(uuid "0bb8202e-b2f5-46dd-ac2a-2bd290e9ef5e")
 		)
 		(pin "6"
-			(uuid "89dfa963-dc02-4bd4-bd12-eb7ae2d6f42c")
+			(uuid "89dfa963-dc02-4bd4-bd12-eb7ae2d6f430")
 		)
 		(pin "7"
-			(uuid "fb571b35-bbaa-4059-8f02-4e58fc65f5a2")
+			(uuid "fb571b35-bbaa-4059-8f02-4e58fc65f5a6")
 		)
 		(pin "8"
-			(uuid "5192abce-7528-40fe-89f5-833d5fa41984")
+			(uuid "5192abce-7528-40fe-89f5-833d5fa41988")
 		)
 		(pin "4"
-			(uuid "3ee1f193-0541-4703-9dc4-22443d11c119")
+			(uuid "3ee1f193-0541-4703-9dc4-22443d11c11d")
 		)
 		(instances
 			(project "dac"

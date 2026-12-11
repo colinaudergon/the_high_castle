@@ -4,6 +4,13 @@
 	(generator_version "10.0")
 	(uuid "21a197c2-c52e-4d77-9e8f-beb17f2c9e0d")
 	(paper "A3")
+	(title_block
+		(title "CLOCK VCO")
+		(date "2026-12-11")
+		(rev "A")
+		(company "GOBLIN CORP")
+		(comment 1 "COLIN A")
+	)
 	(lib_symbols
 		(symbol "4xxx:4013"
 			(pin_names

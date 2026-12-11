@@ -4,6 +4,13 @@
 	(generator_version "10.0")
 	(uuid "21a197c2-c52e-4d77-9e8f-beb17f2c9e0d")
 	(paper "A3")
+	(title_block
+		(title "PAL SYNC GENERATOR")
+		(date "2026-12-11")
+		(rev "A")
+		(company "GOBLIN CORP")
+		(comment 1 "COLIN A")
+	)
 	(lib_symbols
 		(symbol "4xxx:4020"
 			(pin_names
@@ -6698,7 +6705,7 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 237.49) (xy 368.3 237.49)
+			(xy 44.45 49.53) (xy 36.83 49.53)
 		)
 		(stroke
 			(width 0)
@@ -7018,7 +7025,7 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 240.03) (xy 365.76 240.03)
+			(xy 36.83 52.07) (xy 39.37 52.07)
 		)
 		(stroke
 			(width 0)
@@ -8058,7 +8065,7 @@
 	)
 	(wire
 		(pts
-			(xy 365.76 240.03) (xy 365.76 242.57)
+			(xy 39.37 52.07) (xy 39.37 54.61)
 		)
 		(stroke
 			(width 0)
@@ -8757,12 +8764,12 @@
 		(uuid "cd273507-9081-4ff9-bf4a-020014a91037")
 	)
 	(label "VIDEO_INPUT"
-		(at 360.68 237.49 180)
+		(at 44.45 49.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "d116a8ba-3434-4408-90ad-514f442e84c2")
 	)
@@ -10803,7 +10810,8 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 365.76 242.57 0)
+		(at 39.37 54.61 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10814,7 +10822,7 @@
 		(fields_autoplaced yes)
 		(uuid "2aa41589-bc0d-45e4-905a-7e61e38d9843")
 		(property "Reference" "#PWR099"
-			(at 365.76 248.92 0)
+			(at 39.37 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10825,7 +10833,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 365.76 247.65 0)
+			(at 39.37 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10835,7 +10843,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 365.76 242.57 0)
+			(at 39.37 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10846,7 +10854,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 365.76 242.57 0)
+			(at 39.37 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10857,7 +10865,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 365.76 242.57 0)
+			(at 39.37 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17195,7 +17203,8 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x02_Socket")
-		(at 373.38 237.49 0)
+		(at 31.75 49.53 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17206,7 +17215,7 @@
 		(fields_autoplaced yes)
 		(uuid "c3f51fda-816f-44bd-adb7-00fdff732c68")
 		(property "Reference" "J6"
-			(at 374.65 237.4899 0)
+			(at 30.48 49.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17217,7 +17226,7 @@
 			)
 		)
 		(property "Value" "VIDEO_INPUT"
-			(at 374.65 240.0299 0)
+			(at 30.48 52.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17228,7 +17237,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical"
-			(at 373.38 237.49 0)
+			(at 31.75 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17239,7 +17248,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 373.38 237.49 0)
+			(at 31.75 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17250,7 +17259,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 373.38 237.49 0)
+			(at 31.75 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
