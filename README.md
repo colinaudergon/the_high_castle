@@ -9,13 +9,16 @@ A graphic processor inspired by the [LZX Fortress](https://lzxindustries.net/mod
 | 1 | ADC | 8-bit comparator-based ADC using a priority encoder. |
 | 2 | Digital core | Delay line, ALU and palette mapping, implemented on FPGA. See below. |
 | 3 | DACs | Three 3-bit DACs, one per color channel. |
+| 4 | Clock VCO | Horizontal and vertical rate square wave VCO |
+| 5 | Sync generator | PAL Sync generator with external video input|
 
 ## Circuit design references
 
 - The ADC design is based on the [Castle ADC](https://lzxindustries.net/modules/castle-000-adc).
 - The clock VCO is based on the [Castle Clock VCO](https://lzxindustries.net/modules/castle-010-clock-vco).
 - The DAC design is based on the [Castle DAC](https://lzxindustries.net/modules/castle-001-dac).
-
+- The sync generator is based on the [Cadet 1](https://github.com/lzxindustries/lzxdocs/tree/master/static/pdf/cadet-i-sync-generator)
+- 
 ### Digital core
 
 | Block | Description |

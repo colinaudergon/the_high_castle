@@ -3,16 +3,21 @@
 # Internal standard is 0-5v for cv
 # Vth_pos = center + span/2
 # Vth_neg = center - span/2
-# Visualize the impact of modulating thresholds
 
 import numpy as np
 from functools import lru_cache
-import matplotlib.pyplot as plt
-from matplotlib.widgets import Slider
-from image_input import image_to_grey_scale_array,get_image_dimension,show_image
+from image_input import image_to_grey_scale_array
 
 SAMPLE_COUNT = 100
 COMP_CHANNEL_COUNT = 9  # taps 0 and 8 are the window bounds, taps 1 to 7 slice it into 8 bands
+ENABLE_SOURCE_COUNT = 5
+ENABLE_MODIFIER_NEUTRAL = 0.5  # keeps each source at its original shape
+OPERATION_COUNT = 8
+
+
+def generate_sinusoid_signal(signal_amplitude, dc_offset, period_count=1):
+    return dc_offset + signal_amplitude * np.sin(
+        np.linspace(0, 2 * np.pi * period_count, SAMPLE_COUNT))
 
 
 def compute_thresholds(center_value, span_min, span_max, sample_count=SAMPLE_COUNT):
@@ -20,35 +25,13 @@ def compute_thresholds(center_value, span_min, span_max, sample_count=SAMPLE_COU
     span = np.linspace(span_min, span_max, sample_count)
     return center + span / 2, center - span / 2
 
+
 def compute_output_bus(signal, vth_pos, vth_neg):
     output_bus = np.zeros((COMP_CHANNEL_COUNT, len(signal)))
     is_inverted = (vth_pos - vth_neg) < 0  # span == 0 keeps normal polarity (hard comparator)
     for channel_index in range(COMP_CHANNEL_COUNT):
         tap = vth_neg + (vth_pos - vth_neg) * channel_index / (COMP_CHANNEL_COUNT - 1)
         output_bus[channel_index] = np.where(is_inverted, signal < tap, signal > tap)
-    return output_bus
-
-def plot_comparison(ax, signal, vth_pos, vth_neg, output_bus, title):
-    ax.plot(signal, color="black", linewidth=2, label="signal")
-    ax.plot(vth_pos, color="red", linestyle="--", label="vth_pos")
-    ax.plot(vth_neg, color="blue", linestyle="--", label="vth_neg")
-    for channel_index in range(COMP_CHANNEL_COUNT):
-        ax.step(range(SAMPLE_COUNT),
-                output_bus[channel_index] - 1.5 * (channel_index + 1),
-                where="post", color=f"C{channel_index}", label=f"out {channel_index}")
-    ax.set_title(title)
-    ax.legend(fontsize=6, ncol=2)
-    return ax
-
-def generate_sinusoid_signal(signal_amplitude,dc_offset,period_count=1):
-    return  dc_offset + signal_amplitude * np.sin(
-        np.linspace(0, 2 * np.pi * period_count, SAMPLE_COUNT))
-
-def compute_and_plot(ax, center_value, span_min, span_max, signal):
-    vth_pos, vth_neg = compute_thresholds(center_value, span_min, span_max)
-    output_bus = compute_output_bus(signal, vth_pos, vth_neg)
-    plot_comparison(ax, signal, vth_pos, vth_neg, output_bus,
-                    f"Center {center_value}, span {span_min} to {span_max}")
     return output_bus
 
 
@@ -62,9 +45,11 @@ def priority_encode(input_bus):
     encoded_value = np.where(any_input_active, highest_active_index + 1, 0)
     return encoded_value, any_input_active
 
+
 def encoded_value_to_bits(encoded_value, bit_count=3):
     # shape (bit_count, sample_count), row 0 = LSB
     return (encoded_value[None, :] >> np.arange(bit_count)[:, None]) & 1
+
 
 def apply_enable(encoded_value, enable_signal):
     return np.where(enable_signal, encoded_value, 0)
@@ -78,13 +63,10 @@ def bits_to_rgb_image(bits, image_shape):
             bits[color_channel_index].reshape(image_shape) * 255)
     return rgb_image
 
+
 @lru_cache(maxsize=None)
 def load_enable_mask(mask_path):
     return image_to_grey_scale_array(mask_path)
-
-
-ENABLE_SOURCE_COUNT = 5
-ENABLE_MODIFIER_NEUTRAL = 0.5  # keeps each source at its original shape
 
 
 def get_enable_signal(selector, enable_modifier, normalized_image, vth_pos, vth_neg):
@@ -121,6 +103,16 @@ def delay_stream(pixel_stream, delay_samples):
     return np.roll(pixel_stream, delay_samples)
 
 
+def re_encode_value(bit_2, bit_1, bit_0):
+    # & 1 keeps only the lowest bit, so ~ (which gives -1 or -2 on 0/1 ints) stays valid
+    return ((bit_2 & 1) << 2) | ((bit_1 & 1) << 1) | (bit_0 & 1)
+
+
+def re_encode_value(bit_2, bit_1, bit_0):
+    # & 1 keeps only the lowest bit, so ~ (which gives -1 or -2 on 0/1 ints) stays valid
+    return ((bit_2 & 1) << 2) | ((bit_1 & 1) << 1) | (bit_0 & 1)
+
+
 def delay_each_bit(encoded_value, bit_delay_samples):
     # one independent delay line per bit, bit_delay_samples[0] is the LSB
     delayed_bits = [
@@ -130,43 +122,28 @@ def delay_each_bit(encoded_value, bit_delay_samples):
     return re_encode_value(delayed_bits[2], delayed_bits[1], delayed_bits[0])
 
 
-OPERATION_COUNT = 8
-
-
-def re_encode_value(bit_2,bit_1,bit_0):
-    # & 1 keeps only the lowest bit, so ~ (which gives -1 or -2 on 0/1 ints) stays valid
-    return ((bit_2 & 1) << 2) | ((bit_1 & 1) << 1) | (bit_0 & 1)
-
 def process_encoded_signal(encoded_value, operation):
-
-    bit_0 = (encoded_value >> 0) & 1   # LSB
+    bit_0 = (encoded_value >> 0) & 1  # LSB
     bit_1 = (encoded_value >> 1) & 1
-    bit_2 = (encoded_value >> 2) & 1   # MSB
+    bit_2 = (encoded_value >> 2) & 1  # MSB
 
     if operation == 0:
-
-        return re_encode_value(bit_2,bit_1,bit_0) # Bypass
+        return re_encode_value(bit_2, bit_1, bit_0)  # bypass
     if operation == 1:
-        return re_encode_value((bit_2 & bit_1),(bit_1 & bit_0),(bit_0 & bit_2)) # and
+        return re_encode_value((bit_2 & bit_1), (bit_1 & bit_0), (bit_0 & bit_2))  # and
     if operation == 2:
-        return re_encode_value(~(bit_2 & bit_1),~(bit_1 & bit_0),~(bit_0 & bit_2)) # nand
+        return re_encode_value(~(bit_2 & bit_1), ~(bit_1 & bit_0), ~(bit_0 & bit_2))  # nand
     if operation == 3:
-        return re_encode_value((bit_2 | bit_1),(bit_1 | bit_0),(bit_0 | bit_2)) # or
+        return re_encode_value((bit_2 | bit_1), (bit_1 | bit_0), (bit_0 | bit_2))  # or
     if operation == 4:
-        return re_encode_value(~(bit_2 | bit_1),~(bit_1 | bit_0),~(bit_0 | bit_2)) # nor
+        return re_encode_value(~(bit_2 | bit_1), ~(bit_1 | bit_0), ~(bit_0 | bit_2))  # nor
     if operation == 5:
-        return re_encode_value((bit_2 ^ bit_1),(bit_1 ^ bit_0),(bit_0 ^ bit_2)) # xor
+        return re_encode_value((bit_2 ^ bit_1), (bit_1 ^ bit_0), (bit_0 ^ bit_2))  # xor
     if operation == 6:
-        return re_encode_value(~(bit_2 ^ bit_1),~(bit_1 ^ bit_0),~(bit_0 ^ bit_2)) # xnor
+        return re_encode_value(~(bit_2 ^ bit_1), ~(bit_1 ^ bit_0), ~(bit_0 ^ bit_2))  # xnor
     if operation == 7:
-        return re_encode_value(bit_2,bit_1,bit_0)
+        return re_encode_value(bit_2, bit_1, bit_0)
     raise ValueError(f"Unknown operation: {operation}")
-
-
-
-
-
-
 
 
 def convert_signal_to_rgb_image(signal, image_shape, center_value, span_value,
@@ -175,7 +152,6 @@ def convert_signal_to_rgb_image(signal, image_shape, center_value, span_value,
     # single-sample thresholds broadcast over all pixels
     vth_pos, vth_neg = compute_thresholds(center_value, span_value, span_value, sample_count=1)
     output_bus = compute_output_bus(signal, vth_pos, vth_neg)
-
 
     encoded_value, _ = priority_encode(output_bus[1:-1])  # inner taps 1 to 7 only
     encoded_value = delay_each_bit(encoded_value, bit_delay_samples)
