@@ -737,13 +737,25 @@
         "uuid": "21a197c2-c52e-4d77-9e8f-beb17f2c9e0d"
       }
     ],
-    "used_designators": "#PWR19-26,#PWR48-52,#PWR56-59,#PWR63-66,#PWR98-99,C4-5,C9-10,C13-14,C33,D3-4,J1,J5-7,JP1-4,R8,U4-5",
+    "used_designators": "#PWR1-45,#PWR48-52,#PWR54-72,#PWR75-94,#PWR96-120,C3-10,C13-17,C21-23,C25-31,C33-38,D1-4,D7-10,J1-3,J5-11,JP1-4,Q1-3,R1-21,R43-45,SW1,TP1-2,U1-8,U10-12,Y1",
     "variants": []
   },
   "sheets": [
     [
       "21a197c2-c52e-4d77-9e8f-beb17f2c9e0d",
       "PAL_sync_generator"
+    ],
+    [
+      "d3c8399c-9f66-41f0-8629-c06f1ca453f9",
+      "GENLOCK_SYNC_GEN"
+    ],
+    [
+      "205009c7-7516-4ce1-8d44-bc0574f75edb",
+      "FREE_RUNNING_SYNC_GEN"
+    ],
+    [
+      "827c2756-8a9f-42aa-a46c-0a3cc0f9b136",
+      "OUTPUT_DRIVER"
     ]
   ],
   "text_variables": {},
