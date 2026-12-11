@@ -2,6 +2,7 @@
 1_adc/high_castle_adc-backups/*
 utils/scaler/hw/scaler-backups/*
 /utils/scaler/hw/.history
+/doc/export/
 
 
 # FPGA part 
